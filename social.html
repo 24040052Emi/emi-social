@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MiniRed — Inicio</title>
+
+  <link rel="stylesheet" href="style/style2.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">MiniRed</h1>
+      <nav class="nav">
+        <a href="#">Inicio</a>
+        <a href="#">Explorar</a>
+        <a href="#">Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-feed">
+
+    <section class="create-post">
+      <textarea placeholder="¿Qué estás pensando?" aria-label="Escribir nueva publicación"></textarea>
+      <div class="actions">
+        <label class="image-upload">
+          <input type="file" accept="image/*" disabled>
+          Subir imagen
+        </label>
+        <button class="btn post-btn">Publicar</button>
+      </div>
+    </section>
+
+    <article class="post">
+      <header class="post-header">
+        <img class="avatar" src="image/selfportrait.jfif" alt="Retrato del autor" width="56" height="56">
+        <div>
+          <h3 class="author">Emiliano</h3>
+          <time datetime="2025-09-22">22 de septiembre de 2025</time>
+        </div>
+      </header>
+
+      <div class="post-body">
+        <p>¡Compartiendo mi autorretrato! 😊</p>
+
+        <figure class="post-image">
+          <img src="image/selfportrait.jfif" alt="Autorretrato en primer plano">
+          <figcaption>Autorretrato</figcaption>
+        </figure>
+      </div>
+
+      <footer class="post-footer">
+        <button class="btn">❤ Me gusta</button>
+        <button class="btn">💬 Comentar</button>
+        <button class="btn">↻ Compartir</button>
+      </footer>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">MiniRed — Hecho con ❤️</div>
+  </footer>
+
+  <script>
+
+    document.addEventListener('change', function (e) {
+      if (e.target.matches('.create-post input[type=file]')) {
+        const label = e.target.closest('.image-upload');
+        if (e.target.files && e.target.files[0]) {
+          label.textContent = e.target.files[0].name;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
